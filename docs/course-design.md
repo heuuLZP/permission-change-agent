@@ -1,6 +1,6 @@
 # 企业权限变更助手：批次、周期与关卡设计
 
-> 这是教师用设计，不是每日待办。学习时只打开 [`../current.md`](../current.md)。通用原则以 [`go-learning/docs/learning-method.md`](../../go-learning/docs/learning-method.md) 为准，本文负责把双重反馈和洋葱式加深落实到权限项目。
+> 这是教师用设计，不是每日待办。学习时只打开 [`../current.md`](../current.md)。通用原则以 [`learning-method.md`](learning-method.md) 为准，本文负责把双重反馈和洋葱式加深落实到权限项目。
 
 ## 与 Go 入门仓库的边界
 
