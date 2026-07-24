@@ -93,7 +93,7 @@ A-Preview 先搭建 Harness 骨架：fake/真实模型适配器、Prompt 与 sch
 
 | 能力范围 | 承载位置 | 本项目中的口径 |
 |---|---|---|
-| 产品闭环、LLM 结构化输出、Tool Calling、Agent 控制流、评测、安全、异步与可靠性 | `perm-assistant` | 核心作品证据 |
+| 产品闭环、LLM 结构化输出、Tool Calling、Agent 控制流、评测、安全、异步与可靠性 | `permission-change-agent` | 核心作品证据 |
 | Go 语法、基础 CRUD、独立追踪简单 REST 与数据库调用 | `go-learning` | 进入对应项目阶段前的准备能力 |
 | RAG 全链路、通用流式生成、限时编码与专项面试训练 | 独立练习或后续课程 | 岗位能力仍需补齐，但不为覆盖关键词塞入权限项目 |
 
