@@ -54,7 +54,7 @@
       <span class="stage-index">批次 A-Preview · A0.1 · 当前周期</span>
       <div>
         <h2 id="cycle-a01-title">可点击故事壳</h2>
-        <p>先看见北极星场景中的申请、计划、审批、执行、后台和审计；固定数据和模拟动作必须明确标注。</p>
+        <p>先定义用户结果、业务不变量、成功指标和非目标，再看见申请、计划、审批、执行、后台和审计；固定数据和模拟动作必须明确标注。</p>
       </div>
     </header>
     <ol class="roadmap-path stops-4">
@@ -71,9 +71,9 @@
         </div>
       </li>
       <li class="roadmap-stop is-locked">
-        <div class="roadmap-node" role="group" aria-label="第三关，失败分支与亲改，未解锁">
+        <div class="roadmap-node" role="group" aria-label="第三关，失败分支与干预，未解锁">
           <span class="roadmap-number">03</span>
-          <span class="roadmap-copy"><small>未解锁</small><strong>失败分支与亲改</strong></span>
+          <span class="roadmap-copy"><small>未解锁</small><strong>失败分支与干预</strong></span>
         </div>
       </li>
       <li class="roadmap-stop is-locked">
@@ -90,7 +90,7 @@
       <span class="stage-index">批次 A-Preview · A1.1 · 下一周期</span>
       <div>
         <h2 id="cycle-a11-title">内存中的最小真实变更</h2>
-        <p>把当前可执行切片缩小到“创建低风险空角色”，第一次让 React、Go、业务状态、后台结果和审计真正连起来，并标明它只替换北极星故事中的创建角色能力。</p>
+        <p>把当前可执行切片缩小到“创建低风险空角色”；AI 生成大部分连接样板，学习者负责 API 契约、统一业务命令、异常验收和关键调用链审查。</p>
       </div>
     </header>
     <ol class="roadmap-path stops-4">
@@ -126,14 +126,14 @@
       <span class="stage-index">批次 A-Preview · A1.2 · 后续周期</span>
       <div>
         <h2 id="cycle-a12-title">最小模型契约</h2>
-        <p>让 fake 和真实模型为当前可执行切片生成 <code>PlanDraft</code>；结构校验失败时不能改变业务状态，也不能静默丢弃北极星故事中的未实现步骤。</p>
+        <p>先定义正常、歧义和非法输出样本，再让 fake 和真实模型生成 <code>PlanDraft</code>；任何模型变化都不能绕过结构校验或静默丢弃未实现步骤。</p>
       </div>
     </header>
     <ol class="roadmap-path stops-4">
       <li class="roadmap-stop is-locked">
-        <div class="roadmap-node" role="group" aria-label="第九关，PlanDraft与Structured Output，未解锁">
+        <div class="roadmap-node" role="group" aria-label="第九关，PlanDraft、评测样本与Structured Output，未解锁">
           <span class="roadmap-number">09</span>
-          <span class="roadmap-copy"><small>未解锁</small><strong>PlanDraft 与 Structured Output</strong></span>
+          <span class="roadmap-copy"><small>未解锁</small><strong>PlanDraft 与评测样本</strong></span>
         </div>
       </li>
       <li class="roadmap-stop is-locked">
@@ -174,7 +174,7 @@
       <article class="milestone">
         <small>A-Preview Release</small>
         <h3>5–6 条评测与发布</h3>
-        <p>回放正常、歧义和非法输出样本，保存演示与真假边界；刷新当前模型、Structured Output 和岗位要求，再决定是否进入 A-MVP。</p>
+        <p>回放正常、歧义和非法输出样本，比较模型或 Prompt 变化前后的指标和错误分类；保存演示与真假边界后再决定是否进入 A-MVP。</p>
       </article>
     </div>
   </section>
@@ -191,17 +191,17 @@
       <article class="milestone">
         <small>A3</small>
         <h3>MySQL 替换内存</h3>
-        <p>依次完成最小迁移与种子、真实查询、事务写入和持久化 Boss；服务重启后角色与审计仍然存在。</p>
+        <p>不按 SQL 语法推进；围绕唯一约束、事务原子性和重启恢复替换内存存储，证明失败不会留下半成品。</p>
       </article>
       <article class="milestone">
         <small>A4</small>
         <h3>组织查询工具</h3>
-        <p>加入固定租户上下文和 <code>search_organizations</code> 工具；显式处理无结果、多结果、越界和工具错误。</p>
+        <p>由学习者决定工具权限和最小上下文；显式处理无结果、多结果、跨租户、越界和工具错误。</p>
       </article>
       <article class="milestone">
         <small>A5</small>
         <h3>最小 Harness 完成</h3>
-        <p>加入受限状态循环、模型/工具/时长预算、终止原因和 Run Trace，并把评测扩展到约 10 条。</p>
+        <p>由学习者决定模型、工具和时长预算、终止条件及 Trace 字段，并把评测扩展到约 10 条。</p>
       </article>
       <article class="milestone">
         <small>A-MVP Release</small>
@@ -216,7 +216,7 @@
       <span class="stage-index">批次 B · 40–50 小时</span>
       <div>
         <h2 id="batch-b-title">形成可信业务闭环和主要投递版本</h2>
-        <p>在 A-MVP 的真实 AI 链路上增加权限、风险、澄清、身份和审批。完成 A-MVP+B 后开始投递，不等待生产强化全部完成。</p>
+        <p>在 A-MVP 的真实 AI 链路上增加权限、风险、澄清、身份和审批，并用自我审批、旧计划执行和模型超时等事故演练验证架构边界。</p>
       </div>
     </header>
     <div class="milestone-grid">
@@ -248,7 +248,7 @@
       <span class="stage-index">批次 C · 45–60 小时</span>
       <div>
         <h2 id="batch-c-title">按反馈强化生产能力</h2>
-        <p>只在 A-MVP+B 已经可运行的闭环上补可靠性、安全和交付证据，不扩展产品功能数量。</p>
+        <p>只在可运行闭环上补可靠性、安全和交付证据，通过 Worker 重复领取、跨租户调用等事故演练证明诊断与恢复能力，不扩展产品功能数量。</p>
       </div>
     </header>
     <div class="milestone-grid">
