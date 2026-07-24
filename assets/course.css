@@ -79,13 +79,13 @@ strong {
 }
 
 .roadmap-page main {
-  width: 1024px;
+  width: min(1024px, calc(100% - 32px));
   margin: 0 auto;
   padding: 40px 0 80px;
 }
 
 .lesson-page main {
-  width: 860px;
+  width: min(860px, calc(100% - 32px));
   margin: 0 auto;
   padding: 48px 0 88px;
 }
@@ -681,6 +681,91 @@ button.is-incorrect {
   border-top: 2px dashed var(--ink);
   color: var(--muted);
   font-size: 14px;
+}
+
+@media (max-width: 720px) {
+  .roadmap-page main,
+  .lesson-page main {
+    padding-top: 24px;
+    padding-bottom: 56px;
+  }
+
+  .roadmap-hero h1,
+  .lesson-hero h1 {
+    font-size: 42px;
+    line-height: 1.04;
+  }
+
+  .eyebrow,
+  .lesson-page h2 {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .roadmap-progress {
+    grid-template-columns: 1fr;
+  }
+
+  .roadmap-legend {
+    flex-wrap: wrap;
+    gap: 10px 20px;
+  }
+
+  .stage-heading {
+    flex-direction: column;
+  }
+
+  .stage-index {
+    max-width: 100%;
+  }
+
+  .roadmap-path {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .roadmap-path::before {
+    top: 29px;
+    right: auto;
+    bottom: 29px;
+    left: 28px;
+    width: 2px;
+    height: auto;
+  }
+
+  .roadmap-node {
+    grid-template-columns: 58px minmax(0, 1fr);
+    align-items: center;
+    justify-items: start;
+    text-align: left;
+  }
+
+  .roadmap-copy {
+    justify-items: start;
+    margin: 0 0 0 14px;
+  }
+
+  .roadmap-copy strong {
+    max-width: none;
+  }
+
+  .milestone-grid,
+  .roadmap-stage:last-of-type .milestone-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lesson-page h2 {
+    display: block;
+    font-size: 21px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  .flow li {
+    padding-right: 14px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
