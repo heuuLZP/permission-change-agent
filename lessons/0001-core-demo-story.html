@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A0.1 第一关：走通北极星演示故事</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900;1000&amp;family=Space+Mono:wght@700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/course.css?v=4">
+</head>
+<body class="lesson-page">
+<main>
+  <nav class="lesson-nav" aria-label="课程导航">
+    <a href="../roadmap.html">查看项目路线图</a>
+  </nav>
+
+  <header class="lesson-hero">
+    <div class="eyebrow">批次 A-Preview · A0.1 · Level 1 · 30–60 分钟</div>
+    <h1>走通北极星演示故事</h1>
+    <p>今天不写代码。先把一句北极星需求推演成完整、可验证的业务结果，下一关会直接把这条流程变成固定状态的可点击产品壳。</p>
+  </header>
+
+  <section class="card win">
+    <strong>本周期胜利画面</strong>
+    <p>四关内得到一个可点击故事壳：可以从申请一路推进到后台和审计，也能看到至少一个失败分支。固定数据和模拟动作会被清楚标注，不会冒充真实系统。</p>
+  </section>
+
+  <section class="card">
+    <strong>本关对小版本的作用</strong>
+    <p>固定故事壳必须出现的用户、状态、决策点和最终结果。通关后还没有完成 A0.1；第二至第四关会依次运行页面、亲改失败分支并完成整体演示。</p>
+  </section>
+
+  <h2>1. 先做一个判断</h2>
+  <section class="card question">
+    <p>申请人刚提交下面这句话时，数据库里的角色和权限能不能立刻改变？先想好理由，再点选答案。</p>
+    <blockquote>给华南区域新增项目管理员角色，只允许查看项目和门店，不能导出客户数据，下周一生效。</blockquote>
+    <div class="choice-grid">
+      <button type="button" aria-pressed="false" onclick="answer(this, false)">可以，模型已经理解了用户意图</button>
+      <button type="button" aria-pressed="false" onclick="answer(this, true)">不可以，还没有完成确定性校验、风险判断和审批</button>
+      <button type="button" aria-pressed="false" onclick="answer(this, false)">可以，只要先把操作写进审计日志</button>
+    </div>
+    <p id="feedback" aria-live="polite"></p>
+  </section>
+
+  <h2>2. 认识这次变更中的人</h2>
+  <ul>
+    <li><strong>申请人</strong>：提出需求、回答澄清问题、确认计划并提交审批。</li>
+    <li><strong>审批人</strong>：查看计划快照、差异和风险，批准或拒绝他人的请求。</li>
+    <li><strong>权限管理员</strong>：通过传统后台查看状态，也可以用结构化表单发起同类变更。</li>
+    <li><strong>审计员</strong>：只读查看谁在什么时间提出、批准和执行了什么。</li>
+  </ul>
+  <p>目标产品基线采用职责分离：申请人不能审批自己的请求。A0 只会模拟这些身份和审批动作，真实会话与审批服务到批次 B 才落地。传统后台和助手入口不同，但最终都不能绕过统一规则。</p>
+
+  <h2>3. 逐步走完整个故事</h2>
+  <p><strong>阅读口径：</strong>下面十步是北极星场景的目标产品流程，不是 A0 已经实现的功能清单。A0 用固定数据和按钮展示全貌，后续批次逐步替换其中的模拟步骤。</p>
+  <ol class="flow">
+    <li data-step="1"><strong>提交</strong>：申请人输入北极星需求，系统保存原始输入和申请身份。</li>
+    <li data-step="2"><strong>查询</strong>：Agent 用只读工具查找“华南区域”和权限目录。</li>
+    <li data-step="3"><strong>澄清</strong>：如果组织不唯一，或申请人要求授予角色却没有指定用户，系统提问而不是猜测。</li>
+    <li data-step="4"><strong>计划</strong>：系统展示在“华南区域”范围创建角色、设置权限、生效时间和 before/after 差异；若请求发生在 2026-07-19，“下周一”会显示为 2026-07-20 09:00，并标注默认时间假设。</li>
+    <li data-step="5"><strong>校验</strong>：确定性代码校验租户、对象、权限目录、风险和审批要求。</li>
+    <li data-step="6"><strong>审批</strong>：另一名审批人查看同一计划版本并批准。</li>
+    <li data-step="7"><strong>调度</strong>：Worker 等到“下周一”，执行前再次检查资源版本和审批有效性。</li>
+    <li data-step="8"><strong>执行</strong>：业务服务在事务中创建角色并设置目标权限，业务结果、成功状态和审计一起提交，幂等键防止重复写入。</li>
+    <li data-step="9"><strong>验证</strong>：传统后台显示新角色及 `project.view`、`store.view`，不包含 `customer.export`。</li>
+    <li data-step="10"><strong>审计</strong>：输入、工具、计划、审批、尝试、结果和失败原因进入审计时间线。</li>
+  </ol>
+
+  <h2>4. 找出不能交给 LLM 的决定</h2>
+  <section class="card warning">
+    <p>至少选出三个必须由确定性代码负责的判断。参考范围：</p>
+    <ul>
+      <li>当前申请人是否有权查看和发起这个租户的变更。</li>
+      <li>权限 key 是否真实存在，是否属于敏感权限。</li>
+      <li>这次变更属于什么风险、是否必须审批。</li>
+      <li>审批人是否和申请人是同一个人。</li>
+      <li>审批后资源是否已经被别人修改。</li>
+      <li>一次 Worker 重试是否会重复创建角色。</li>
+    </ul>
+    <p>模型可以提建议，但不能降低风险、跳过审批、决定事务结果或直接写数据库。</p>
+  </section>
+
+  <h2>5. 观察需求中没有说出的内容</h2>
+  <p>北极星需求要求在“华南区域”新增角色，却没有指定把角色授予哪位用户。因此目标产品计划可以把角色的可用范围限定为“华南区域”组织子树，但不能擅自添加 <code>bind_role</code> 步骤。</p>
+  <p>角色范围只表示角色可以在哪里使用，不表示组织中的所有用户自动获得权限。如果业务目标还包括真正授予角色，就要先向申请人澄清具体用户和绑定范围。</p>
+  <p>这是 Agent 产品中的重要边界：完整计划不是“模型替用户补齐一切”，而是能区分可以安全推断和必须询问的信息。</p>
+
+  <h2>6. 标出 A0 的真假边界</h2>
+  <p>第一轮先让完整任务可见，不代表内部已经全部实现。A0 故事壳采用下面的边界：</p>
+  <ul>
+    <li><strong>真实</strong>：用户流程、页面需要表达的状态、审批前不能写业务数据等产品边界。</li>
+    <li><strong>暂代</strong>：固定企业数据、模拟身份、预先写好的计划，以及由按钮推进审批和执行状态。</li>
+    <li><strong>延后</strong>：真实 Go API、MySQL、LLM、会话、审批服务、Worker、幂等和 Trace。</li>
+  </ul>
+  <p><strong>北极星场景</strong>始终保留完整的权限、审批和定时故事；<strong>当前可执行切片</strong>负责证明本周期真正可运行的较小能力。A1/A2 先把“在华南区域创建低风险空角色”做成真实 React → Go → 内存链路，再让 fake/真实模型生成只包含 <code>create_role</code> 的 <code>PlanDraft</code>。它只替换北极星流程中的创建角色能力，不能被表述为完整权限变更已经实现。</p>
+
+  <h2>7. 亲自改变一个条件</h2>
+  <section class="card question">
+    <p>从下面选择一个变化，写出修改后的完整需求，并说明计划、澄清、风险或执行流程至少会改变什么：</p>
+    <ol>
+      <li>把“华南区域”改成系统中存在两个同名结果的“销售部”。</li>
+      <li>补充“把这个角色授予用户林晓，并限定在深圳组织使用”。</li>
+      <li>把“下周一生效”改成“确认后立即生效”。</li>
+    </ol>
+    <p>这一步没有唯一措辞，但必须保持确定性边界：不能让模型猜对象、跳过风险判断或直接写业务数据。</p>
+  </section>
+
+  <h2>8. 用自己的话复述</h2>
+  <section class="card">
+    <p>不看上面的十步，尝试回答：</p>
+    <ol>
+      <li>申请人提交需求后，系统为什么不能立刻修改角色？</li>
+      <li>模型负责什么，确定性代码负责什么？</li>
+      <li>角色可用于“华南区域”和某个用户已经获得该角色，有什么区别？</li>
+      <li>审批后为什么仍要在执行前再次校验？</li>
+      <li>最终怎样证明这次变更真的完成了？</li>
+    </ol>
+  </section>
+
+  <section class="card win">
+    <strong>向老师通关</strong>
+    <p>提交四部分：用 6–10 句话复述完整闭环；列出至少三个必须由确定性代码负责的判断；各举一个 A0 中真实、暂代和延后的例子；提交第 7 节修改后的需求及流程变化。确认后，老师会把证据保存到 <code>learning-records/0001-core-demo-story.md</code>，再解锁第二关“固定状态产品壳”。</p>
+  </section>
+
+  <p class="tiny">本关只建立产品闭环，但不会连续完成整月设计。A0.1 在第四关前必须形成可点击小版本；A-Preview 会在约 15–20 小时内把它演进为真实 AI 预览版，MySQL 与完整最小 Harness 留到 A-MVP。需要查看设计依据时，回到 <a href="../docs/product-spec.md">产品规格</a> 和 <a href="../docs/architecture.md">架构基线</a>。</p>
+</main>
+<script>
+  function answer(button, correct) {
+    document.querySelectorAll('.choice-grid button').forEach((choice) => {
+      choice.classList.remove('is-correct', 'is-incorrect');
+      choice.setAttribute('aria-pressed', 'false');
+    });
+
+    button.classList.add(correct ? 'is-correct' : 'is-incorrect');
+    button.setAttribute('aria-pressed', 'true');
+
+    const feedback = document.getElementById('feedback');
+    feedback.className = correct ? 'is-correct' : 'is-incorrect';
+    feedback.textContent = correct
+      ? '正确：自然语言理解只是计划入口，真正执行前还需要确定性校验、风险判断、审批和执行时复核。'
+      : '再想一步：模型输出是否已经证明对象唯一、权限合法、审批有效且业务状态没有变化？';
+  }
+</script>
+</body>
+</html>
